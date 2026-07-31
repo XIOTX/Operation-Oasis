@@ -63,16 +63,20 @@ public/
   2. Replace the contents of `Logo.tsx` with a `next/image` reference to it (keep the `light` vs default variants for use on dark backgrounds like the footer).
   3. Consider regenerating `src/app/icon.svg` (the browser tab favicon) from the real mark too.
 
-## Images
+## Images & video
 
-`public/images/` contains AI-generated placeholder photography (desert/oasis exteriors, house interiors, community shots) that visually match the intended aesthetic — warm, editorial, non-clinical. They're organized by subject:
+`public/images/` contains a mix of AI-generated placeholder photography and supplied stock photos (desert/oasis exteriors, house interiors, sand textures) that visually match the intended aesthetic — warm, editorial, non-clinical. Notable files:
 
-- `hero-oasis.jpg` — homepage hero background
+- `hero-oasis-poster.jpg` — poster frame / `prefers-reduced-motion` fallback for the homepage hero video
+- `footsteps.jpg` — vertical crop used in the homepage "Treatment ends on a Friday" section
+- `sand-ripples.jpg` — vertical texture image used at the top of the About page
 - `house-exterior.jpg`, `living-room.jpg`, `bedroom.jpg`, `kitchen.jpg` — house/interior shots used on the homepage and Housing page
-- `community-porch.jpg` — used on the About page
-- `journey-path.jpg` — used as a symbolic/texture image on the homepage and CTA background
+- `journey-path.jpg` — used as the CTA section background near the bottom of every page
+- `hero-oasis.jpg`, `community-porch.jpg` — original placeholders, currently unused but left in place in case they're useful elsewhere
 
-Swap any of these for real photography by keeping the same filenames (or updating the `src` paths in the relevant page files).
+`public/videos/hero-oasis.{mp4,webm}` is the homepage hero background: a 12-second, muted, looping clip of windblown desert sand, trimmed and compressed from the source footage. It renders with a warm sepia/clay color treatment (`filter: sepia(...) saturate(...) contrast(...) brightness(...)` plus a `clay-700` multiply tint) applied live in CSS in `src/app/page.tsx`, so the tone can be tweaked without re-exporting the video. Visitors with `prefers-reduced-motion` enabled see the static poster image instead of the autoplaying video.
+
+Swap any of these for real photography/video by keeping the same filenames (or updating the `src` paths in the relevant page files).
 
 ## Forms
 

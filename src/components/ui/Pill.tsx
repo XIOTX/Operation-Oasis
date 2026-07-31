@@ -7,13 +7,14 @@ export function Pill({
   className,
 }: {
   children: ReactNode;
-  tone?: "sand" | "sage" | "clay";
+  tone?: "sand" | "sage" | "clay" | "clay-dark";
   className?: string;
 }) {
   const tones = {
     sand: "bg-sand-200 text-ink-800",
     sage: "bg-sage-100 text-sage-700",
     clay: "bg-clay-500/10 text-clay-600",
+    "clay-dark": "bg-clay-500/20 text-clay-300",
   } as const;
 
   return (

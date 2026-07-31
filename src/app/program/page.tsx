@@ -132,14 +132,14 @@ export default function ProgramPage() {
               {schedule.map((row, i) => (
                 <div
                   key={row.time}
-                  className={`flex items-center justify-between gap-6 px-6 py-4 sm:px-8 ${
+                  className={`flex flex-col gap-1 px-6 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-8 ${
                     i !== schedule.length - 1 ? "border-b border-ink-900/10" : ""
                   }`}
                 >
-                  <span className="w-32 shrink-0 text-sm font-semibold text-clay-600 sm:w-40">
+                  <span className="shrink-0 text-sm font-semibold text-clay-600 sm:w-40">
                     {row.time}
                   </span>
-                  <span className="text-right text-sm text-ink-800 sm:text-base">
+                  <span className="text-sm text-ink-800 sm:text-right sm:text-base">
                     {row.activity}
                   </span>
                 </div>

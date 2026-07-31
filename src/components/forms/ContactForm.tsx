@@ -1,8 +1,13 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import {
+  useState,
+  type FormEvent,
+  type ReactNode,
+  type SelectHTMLAttributes,
+} from "react";
 import { clsx } from "clsx";
-import { CheckCircle2, Loader2 } from "lucide-react";
+import { CheckCircle2, ChevronDown, Loader2 } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
 
 type Status = "idle" | "submitting" | "success" | "error";
@@ -11,6 +16,20 @@ const inputClasses =
   "w-full rounded-xl border border-ink-900/15 bg-sand-50 px-4 py-3 text-sm text-ink-900 placeholder:text-ink-400 transition-colors focus:border-clay-500 focus:outline-none focus:ring-2 focus:ring-clay-500/20";
 
 const labelClasses = "mb-1.5 block text-sm font-medium text-ink-800";
+
+function SelectField({
+  children,
+  ...props
+}: { children: ReactNode } & SelectHTMLAttributes<HTMLSelectElement>) {
+  return (
+    <div className="relative">
+      <select {...props} className={clsx(inputClasses, "appearance-none pr-10")}>
+        {children}
+      </select>
+      <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-ink-500" />
+    </div>
+  );
+}
 
 export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
@@ -97,17 +116,12 @@ export function ContactForm() {
           <label htmlFor="relationship" className={labelClasses}>
             You&apos;re reaching out as a...
           </label>
-          <select
-            id="relationship"
-            name="relationship"
-            className={clsx(inputClasses, "appearance-none")}
-            defaultValue="self"
-          >
+          <SelectField id="relationship" name="relationship" defaultValue="self">
             <option value="self">Prospective resident</option>
             <option value="family">Family member / loved one</option>
             <option value="referring-provider">Referring provider</option>
             <option value="other">Other</option>
-          </select>
+          </SelectField>
         </div>
       </div>
 
@@ -143,18 +157,13 @@ export function ContactForm() {
         <label htmlFor="referral" className={labelClasses}>
           How did you hear about us?
         </label>
-        <select
-          id="referral"
-          name="referral"
-          className={clsx(inputClasses, "appearance-none")}
-          defaultValue="glass-house"
-        >
+        <SelectField id="referral" name="referral" defaultValue="glass-house">
           <option value="glass-house">Glass House Recovery</option>
           <option value="another-provider">Another treatment provider</option>
           <option value="search">Online search</option>
           <option value="friend-family">Friend or family referral</option>
           <option value="other">Other</option>
-        </select>
+        </SelectField>
       </div>
 
       <div>
@@ -185,13 +194,16 @@ export function ContactForm() {
         {status === "submitting" ? "Sending..." : "Send Message"}
       </button>
 
-      <p className="text-xs leading-relaxed text-ink-500">
-        This form is currently front-end only for staging purposes. Set{" "}
-        <code className="rounded bg-sand-200 px-1 py-0.5">
-          NEXT_PUBLIC_FORM_ENDPOINT
-        </code>{" "}
-        in your environment to connect it to a live backend.
-      </p>
+      {process.env.NODE_ENV !== "production" && !siteConfig.formEndpoint && (
+        <p className="text-xs leading-relaxed text-ink-500">
+          Dev note: this form is currently front-end only. Set{" "}
+          <code className="rounded bg-sand-200 px-1 py-0.5">
+            NEXT_PUBLIC_FORM_ENDPOINT
+          </code>{" "}
+          in your environment to connect it to a live backend. This message
+          is hidden in production builds.
+        </p>
+      )}
     </form>
   );
 }

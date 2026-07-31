@@ -83,8 +83,8 @@ export default function AboutPage() {
             />
             <div className="relative aspect-[4/5] overflow-hidden rounded-3xl">
               <Image
-                src="/images/community-porch.jpg"
-                alt="Residents talking together on a porch in the evening light"
+                src="/images/sand-ripples.jpg"
+                alt="Close-up of wind-carved ripples in fine desert sand"
                 fill
                 className="object-cover"
                 sizes="(min-width: 1024px) 40vw, 90vw"

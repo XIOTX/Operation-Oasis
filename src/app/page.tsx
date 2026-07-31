@@ -65,20 +65,35 @@ export default function HomePage() {
     <>
       {/* Hero */}
       <section className="relative overflow-hidden bg-ink-900">
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          poster="/images/hero-oasis-poster.jpg"
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden [filter:sepia(0.55)_saturate(1.5)_contrast(1.1)_brightness(0.78)]"
+        >
+          <source src="/videos/hero-oasis.webm" type="video/webm" />
+          <source src="/videos/hero-oasis.mp4" type="video/mp4" />
+        </video>
         <Image
-          src="/images/hero-oasis.jpg"
-          alt="A quiet oasis at golden hour — palm trees and a still pool of water beside a warmly lit home"
+          src="/images/hero-oasis-poster.jpg"
+          alt="Wind moving sand across a quiet desert oasis at dusk"
           fill
           priority
-          className="object-cover"
+          className="hidden object-cover motion-reduce:block [filter:sepia(0.55)_saturate(1.5)_contrast(1.1)_brightness(0.78)]"
           sizes="100vw"
         />
+        {/* Warm clay tint ties the footage to the site's sand/clay palette */}
+        <div className="absolute inset-0 bg-clay-700/25 mix-blend-multiply" />
         <div className="absolute inset-0 bg-gradient-to-t from-ink-900 via-ink-900/70 to-ink-900/40" />
         <div className="absolute inset-0 bg-gradient-to-r from-ink-900/60 via-ink-900/10 to-transparent" />
 
         <Container className="relative flex min-h-[32rem] flex-col justify-end gap-10 pb-16 pt-28 sm:min-h-[38rem] sm:pb-24 sm:pt-36 lg:min-h-[44rem]">
           <div className="max-w-2xl animate-fade-up">
-            <Pill tone="clay" className="bg-clay-500/20 text-clay-300">
+            <Pill tone="clay-dark">
               Sober Living · Ellicott City, Maryland
             </Pill>
             <h1 className="mt-6 text-balance font-serif-display text-4xl leading-[1.08] text-sand-50 sm:text-5xl lg:text-6xl">
@@ -134,8 +149,8 @@ export default function HomePage() {
             />
             <div className="relative aspect-[4/5] overflow-hidden rounded-3xl">
               <Image
-                src="/images/journey-path.jpg"
-                alt="A winding path through desert dunes toward a distant oasis at sunrise"
+                src="/images/footsteps.jpg"
+                alt="A trail of footprints crossing a sunlit desert dune"
                 fill
                 className="object-cover"
                 sizes="(min-width: 1024px) 40vw, 90vw"

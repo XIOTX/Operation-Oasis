@@ -19,6 +19,7 @@
   --color-ink-400: #948a76;
 
   /* Clay — primary accent (CTAs, warmth) */
+  --color-clay-300: #e0ac89;
   --color-clay-400: #d08862;
   --color-clay-500: #bd6a44;
   --color-clay-600: #a25634;
@@ -49,6 +50,7 @@
   --color-ink-500: var(--color-ink-500);
   --color-ink-400: var(--color-ink-400);
 
+  --color-clay-300: var(--color-clay-300);
   --color-clay-400: var(--color-clay-400);
   --color-clay-500: var(--color-clay-500);
   --color-clay-600: var(--color-clay-600);
@@ -95,6 +97,16 @@ body {
 ::selection {
   background-color: var(--color-clay-400);
   color: var(--color-sand-50);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-clay-500);
+  outline-offset: 2px;
+  border-radius: 2px;
 }
 
 .text-balance {
